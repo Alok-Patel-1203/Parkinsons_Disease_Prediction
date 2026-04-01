@@ -1,0 +1,8 @@
+{
+  "name": "project-root",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "npx concurrently \"cd ml && python app.py\" \"cd backend && npm run dev\" \"cd frontend && npm run dev\"",
+    "start": "npm run dev"
+  }
+}

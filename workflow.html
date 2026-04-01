@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Workflow: MERN + ML</title>
+    <style>
+        :root {
+            --primary: #4f46e5;
+            --secondary: #ec4899;
+            --bg: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg);
+            color: var(--text-main);
+            margin: 0;
+            padding: 40px 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 2.5rem;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+
+        p.subtitle {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            margin-bottom: 50px;
+        }
+
+        .architecture {
+            display: flex;
+            justify-content: space-between;
+            align-items: stretch;
+            gap: 20px;
+            margin-bottom: 50px;
+        }
+
+        .module {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            padding: 25px;
+            flex: 1;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.5);
+            border: 1px solid #334155;
+            position: relative;
+        }
+
+        .module h2 {
+            margin-top: 0;
+            color: #38bdf8;
+            font-size: 1.5rem;
+            border-bottom: 1px solid #334155;
+            padding-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .module.frontend h2 {
+            color: #61dafb;
+        }
+
+        /* React Blue */
+        .module.backend h2 {
+            color: #8cc84b;
+        }
+
+        /* Node Green */
+        .module.ml h2 {
+            color: #fbbf24;
+        }
+
+        /* Python Yellow */
+
+        .module ul {
+            padding-left: 20px;
+            color: var(--text-muted);
+        }
+
+        .module li {
+            margin-bottom: 10px;
+        }
+
+        /* Flow Diagram styling */
+        .workflow-step {
+            display: flex;
+            background-color: var(--card-bg);
+            margin-bottom: 15px;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 5px solid var(--primary);
+            align-items: center;
+        }
+
+        .step-number {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            font-weight: bold;
+            font-size: 1.2rem;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            margin-right: 20px;
+            flex-shrink: 0;
+            box-shadow: 0 0 10px rgba(236, 72, 153, 0.5);
+        }
+
+        .step-content h3 {
+            margin: 0 0 5px 0;
+            color: var(--text-main);
+        }
+
+        .step-content p {
+            margin: 0;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .code-snippet {
+            background-color: #0b1120;
+            padding: 10px;
+            border-radius: 5px;
+            font-family: monospace;
+            color: #10b981;
+            margin-top: 10px;
+            display: inline-block;
+        }
+
+        @media (max-width: 768px) {
+            .architecture {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>End-to-End Project Workflow</h1>
+        <p class="subtitle">How the Frontend, Node.js Backend, and Python ML API communicate together.</p>
+
+        <!-- Architecture High Level -->
+        <div class="architecture">
+            <div class="module frontend">
+                <h2>💻 1. Frontend (React/Vite)</h2>
+                <ul>
+                    <li><strong>Purpose:</strong> UI and User Experience.</li>
+                    <li><strong>Tech:</strong> React, Tailwind CSS, Axios.</li>
+                    <li><strong>Role:</strong> Collects user health data (Tremor Severity, Speech Difficulty, etc.) via
+                        beautiful forms. It sends this data to the Node Backend and elegantly displays the results back
+                        to the user without hard reloads.</li>
+                </ul>
+            </div>
+
+            <div class="module backend">
+                <h2>⚙️ 2. Backend (Node/Express)</h2>
+                <ul>
+                    <li><strong>Purpose:</strong> Bridge & API Gateway.</li>
+                    <li><strong>Tech:</strong> Node.js, Express.js.</li>
+                    <li><strong>Role:</strong> Receives the request from React. It formats the data, handles
+                        authentication (if any), and acts as a proxy by forwarding the data sequentially to the Flask
+                        App (using <code>predict.service.js</code>).</li>
+                </ul>
+            </div>
+
+            <div class="module ml">
+                <h2>🧠 3. ML Model (Flask/Python)</h2>
+                <ul>
+                    <li><strong>Purpose:</strong> Prediction Engine.</li>
+                    <li><strong>Tech:</strong> Flask, Pandas, Scikit-Learn.</li>
+                    <li><strong>Role:</strong> Hosts the trained Random Forest model (<code>model.pkl</code>). It
+                        receives data from Node, engineers features, scales the parameters, predicts the progression
+                        stage, and sends the math back.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Step by Step Workflow -->
+        <h2 style="color: #cbd5e1; border-bottom: 2px solid #334155; padding-bottom: 10px; margin-bottom: 30px;">
+            Detailed Data Flow Journey</h2>
+
+        <div class="workflow-step">
+            <div class="step-number">1</div>
+            <div class="step-content">
+                <h3>User Fills the Form (Frontend)</h3>
+                <p>The user interacts with the React <code>Home.jsx</code> or prediction page. They input values like
+                    Tremor Severity, Motor Function, Speech Difficulty, etc. When they click "Predict", React compiles
+                    these inputs into a JSON object.</p>
+                <div class="code-snippet">POST /api/predict (To Node.js Backend)</div>
+            </div>
+        </div>
+
+        <div class="workflow-step">
+            <div class="step-number">2</div>
+            <div class="step-content">
+                <h3>Node.js Intercepts the Request (Backend)</h3>
+                <p>The Express <code>predict.controller.js</code> receives the raw data from the frontend. It passes the
+                    data to <code>predict.service.js</code>, which uses Axios to make an internal HTTP request to the
+                    Python Machine Learning server running locally on port 5000.</p>
+                <div class="code-snippet">axios.post("http://127.0.0.1:5000/predict", { input: data })</div>
+            </div>
+        </div>
+
+        <div class="workflow-step">
+            <div class="step-number">3</div>
+            <div class="step-content">
+                <h3>Python Data Pre-Processing (ML Server)</h3>
+                <p>The Flask <code>app.py</code> receives the JSON. It converts it into a Pandas DataFrame. It
+                    calculates a new column called <code>Symptom_Index</code> (the average of the user's symptoms),
+                    applies One-Hot Encoding (dummy variables), and aligns everything identically to
+                    <code>features.pkl</code>.
+                </p>
+            </div>
+        </div>
+
+        <div class="workflow-step">
+            <div class="step-number">4</div>
+            <div class="step-content">
+                <h3>Model Prediction (ML Server)</h3>
+                <p>The pre-processed DataFrame is fed into <code>scaler.transform()</code> to normalize the numbers
+                    exactly how the model was trained. Then, <code>rf_model.predict()</code> determines if the disease
+                    is Stage 1, 2, or 3, and <code>rf_model.predict_proba()</code> gets the exact probability
+                    percentages.</p>
+            </div>
+        </div>
+
+        <div class="workflow-step">
+            <div class="step-number">5</div>
+            <div class="step-content">
+                <h3>Returning the Result (Python ➔ Node)</h3>
+                <p>Flask builds a JSON object containing the `disease_progression_stage` and probability arrays, then
+                    fires it back to the Node.js Express server as an HTTP Response.</p>
+                <div class="code-snippet">{ "disease_progression_stage": "1", "probabilities": {...} }</div>
+            </div>
+        </div>
+
+        <div class="workflow-step">
+            <div class="step-number">6</div>
+            <div class="step-content">
+                <h3>Sending Data to the Screen (Node ➔ React)</h3>
+                <p>The Node.js backend happily forwards the exact JSON response back to the React app. The React
+                    Frontend catches the data, updates its state variables (e.g. <code>setPredictionResult()</code>),
+                    which instantly triggers the UI to render the result beautifully on the user's screen in real-time!
+                </p>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+
+</html>
